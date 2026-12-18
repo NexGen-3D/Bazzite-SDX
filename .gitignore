@@ -11,3 +11,7 @@ _build-*/**/*
 # Python bytecode
 __pycache__/
 *.pyc
+
+# Local debug captures
+btmon.txt
+evtest.txt
