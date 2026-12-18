@@ -1,6 +1,6 @@
 # Bazzite-SDX
 
-[![Build container image](https://github.com/NexGen-3D-Printing/Bazzite-SDX/actions/workflows/build.yml/badge.svg)](https://github.com/NexGen-3D-Printing/Bazzite-SDX/actions/workflows/build.yml)
+[![Build container image](https://github.com/NexGen-3D/Bazzite-SDX/actions/workflows/build.yml/badge.svg)](https://github.com/NexGen-3D/Bazzite-SDX/actions/workflows/build.yml)
 
 [![Universal Blue](https://img.shields.io/badge/Universal%20Blue-303030?style=for-the-badge&logo=universalblue)](https://universal-blue.org/)
 [![Bazzite-DX](https://img.shields.io/badge/Bazzite--DX-stable-294172?style=for-the-badge)](https://github.com/ublue-os/bazzite-dx)
@@ -43,7 +43,7 @@ ujust install-bazzite-sdx-flatpaks
 ```
 Or use **NexGen3D SDX Portal** for per-app installs and additional tools.
 
-> Base OS/kernel versions change per build. See the [**latest** release](https://github.com/NexGen-3D-Printing/Bazzite-SDX/releases/tag/latest) for details from the most recent successful image build. Distribution is **rebase-only** (no custom USB installer ISO).
+> Base OS/kernel versions change per build. See the [**latest** release](https://github.com/NexGen-3D/Bazzite-SDX/releases/tag/latest) for details from the most recent successful image build. Distribution is **rebase-only** (no custom USB installer ISO).
 
 ## Quick Installation (Rebase)
 
@@ -54,13 +54,13 @@ Bazzite-SDX is distributed as a bootc container image (no custom USB installer I
 sudo bootc status
 
 # Rebase to Bazzite-SDX (stable - tracks Bazzite-DX stable)
-sudo bootc switch ghcr.io/nexgen-3d-printing/bazzite-sdx:stable
+sudo bootc switch ghcr.io/nexgen-3d/bazzite-sdx:stable
 
 # Or track the testing channel (tracks Bazzite-DX testing):
-# sudo bootc switch ghcr.io/nexgen-3d-printing/bazzite-sdx:testing
+# sudo bootc switch ghcr.io/nexgen-3d/bazzite-sdx:testing
 
 # Or pin to a specific SemVer release (recommended for reproducibility), e.g.:
-# sudo bootc switch ghcr.io/nexgen-3d-printing/bazzite-sdx:v0.1.0
+# sudo bootc switch ghcr.io/nexgen-3d/bazzite-sdx:v0.1.0
 
 # Reboot to apply
 sudo reboot
@@ -86,15 +86,15 @@ rpm -qa | grep -E "(kernel-surface|iptsd|libwacom-surface|surface-)"
 ### Optional: Verify Image Signature
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/NexGen-3D-Printing/Bazzite-SDX/main/cosign.pub -o cosign.pub
-cosign verify --key cosign.pub ghcr.io/nexgen-3d-printing/bazzite-sdx:stable
+curl -fsSL https://raw.githubusercontent.com/NexGen-3D/Bazzite-SDX/main/cosign.pub -o cosign.pub
+cosign verify --key cosign.pub ghcr.io/nexgen-3d/bazzite-sdx:stable
 ```
 
 ## Supported Hardware
 
 ### Microsoft Surface Devices
 
-Bazzite-SDX includes the Linux Surface kernel stack (`kernel-surface`, `iptsd`, libwacom-surface, etc.). Builds install the **latest available `kernel-surface` packages** from the linux-surface repo at build time; check the [latest release notes](https://github.com/NexGen-3D-Printing/Bazzite-SDX/releases/tag/latest) or `rpm -q kernel-surface` on your system for the exact version.
+Bazzite-SDX includes the Linux Surface kernel stack (`kernel-surface`, `iptsd`, libwacom-surface, etc.). Builds install the **latest available `kernel-surface` packages** from the linux-surface repo at build time; check the [latest release notes](https://github.com/NexGen-3D/Bazzite-SDX/releases/tag/latest) or `rpm -q kernel-surface` on your system for the exact version.
 
 | Device | Expected support (linux-surface) | Bazzite-SDX test status | Kernel tested |
 |--------|----------------------------------|-------------------------|---------------|
@@ -136,8 +136,8 @@ Bazzite-SDX uses coexisting channel/versioning:
 
 Build version labels: stable = `stable-YYYYMMDD+<sha>`, testing = `testing-YYYYMMDD+<sha>`, SemVer = `vX.Y.Z`. Display versions follow the Bazzite-DX base image version.
 
-- [**Stable release**](https://github.com/NexGen-3D-Printing/Bazzite-SDX/releases/tag/stable)
-- [**Testing release**](https://github.com/NexGen-3D-Printing/Bazzite-SDX/releases/tag/testing)
+- [**Stable release**](https://github.com/NexGen-3D/Bazzite-SDX/releases/tag/stable)
+- [**Testing release**](https://github.com/NexGen-3D/Bazzite-SDX/releases/tag/testing)
 - [RELEASE.md](RELEASE.md) - channel/release checklist (weekly, testing, SemVer).
 - [RELEASE-INFO.md](RELEASE-INFO.md) - repository release notes/history.
 
@@ -147,7 +147,7 @@ This image is automatically built and published to GitHub Container Registry. If
 
 ```bash
 # Clone this repository
-git clone https://github.com/NexGen-3D-Printing/Bazzite-SDX
+git clone https://github.com/NexGen-3D/Bazzite-SDX
 cd bazzite-sdx
 
 # Install dependencies
@@ -163,7 +163,7 @@ sudo reboot
 
 ## Connect With Me
 
-I'm NexGen-3D-Printing, creator of Bazzite-SDX. I'm a 3D printing enthusiast and developer who loves building custom Linux images.
+I'm NexGen-3D, creator of Bazzite-SDX. I'm a 3D printing enthusiast and developer who loves building custom Linux images.
 
 ### Social Media & Projects
 
@@ -171,7 +171,7 @@ I'm NexGen-3D-Printing, creator of Bazzite-SDX. I'm a 3D printing enthusiast and
 |----------|------|-------------|
 |  [Big Cartel](https://nexgen3d.bigcartel.com/) | [Visit](https://nexgen3d.bigcartel.com/) | My 3D printing shop |
 |  [YouTube](https://www.youtube.com/@NexGen-3D) | [Visit](https://www.youtube.com/@NexGen-3D) | 3D printing tutorials & tech |
-|  [GitHub](https://github.com/NexGen-3D-Printing) | [Visit](https://github.com/NexGen-3D-Printing) | My open source projects |
+|  [GitHub](https://github.com/NexGen-3D) | [Visit](https://github.com/NexGen-3D) | My open source projects |
 |  [Printables](https://www.printables.com/@NexGen3D) | [Visit](https://www.printables.com/@NexGen3D) | 3D printing models & designs |
 |  [Reddit](https://www.reddit.com/user/NexGen-3D/) | [Visit](https://www.reddit.com/user/NexGen-3D/) | Join the discussion |
 |  [Ko-fi](https://ko-fi.com/nexgen3d) | [Visit](https://ko-fi.com/nexgen3d) | Support my work |
@@ -179,9 +179,9 @@ I'm NexGen-3D-Printing, creator of Bazzite-SDX. I'm a 3D printing enthusiast and
 ## Troubleshooting
 
 ### Image won't boot
-- Verify the image signature: `cosign verify --key cosign.pub ghcr.io/nexgen-3d-printing/bazzite-sdx:stable`
+- Verify the image signature: `cosign verify --key cosign.pub ghcr.io/nexgen-3d/bazzite-sdx:stable`
 - Try an earlier build tag (dated tags are published by CI)
-- Check the [issues](https://github.com/NexGen-3D-Printing/Bazzite-SDX/issues)
+- Check the [issues](https://github.com/NexGen-3D/Bazzite-SDX/issues)
 
 ### Linux Surface kernel issues
 - Check the [linux-surface repository](https://github.com/linux-surface/linux-surface)
@@ -196,15 +196,15 @@ Apache-2.0 (same as Bazzite and Universal Blue)
 - Built using [Universal Blue image-template](https://github.com/ublue-os/image-template)
 - Based on [Bazzite-DX](https://github.com/ublue-os/bazzite-dx) / [Bazzite](https://github.com/ublue-os/bazzite)
 - Linux Surface kernel from [linux-surface/linux-surface](https://github.com/linux-surface/linux-surface)
-- Built by [NexGen-3D-Printing](https://github.com/NexGen-3D-Printing)
+- Built by [NexGen-3D](https://github.com/NexGen-3D)
 
 ---
 
-**Built with ❤️ by NexGen-3D-Printing**
+**Built with ❤️ by NexGen-3D**
 
 *Making Linux work better for everyone, one device at a time.*
 
-![Landing page views](https://visitor-badge.laobi.icu/badge?page_id=NexGen-3D-Printing.bazzite-sdx.readme&left_text=Landing%20Page%20Views)
+![Landing page views](https://visitor-badge.laobi.icu/badge?page_id=NexGen-3D.bazzite-sdx.readme&left_text=Landing%20Page%20Views)
 
 ## License
 

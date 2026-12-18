@@ -8,7 +8,7 @@ Release:        1%{?dist}
 Summary:        SDX Control Centre for Bazzite-DX Surface devices
 
 License:        GPL-3.0
-URL:            https://github.com/NexGen-3D-Printing/SDX-Control-Centre
+URL:            https://github.com/NexGen-3D/SDX-Control-Centre
 Source0:        sdx-control-centre-%{version}.tar.gz
 
 BuildArch:      noarch

@@ -40,3 +40,23 @@ This log/commit updates in-repo references, but **does not rename the actual Git
 
 ## Notes
 - If you also want to rename the **published container image** (`ghcr.io/.../bazzite-sdx` -> a different name/casing), treat that as a separate migration: it affects `bootc switch` targets, release instructions, user deployments, Cosign verification commands, and GHCR package naming. Do not do it casually.
+
+---
+
+# GitHub username rename (`NexGen-3D-Printing` -> `NexGen-3D`)
+
+Date: 2026-12-18
+Requested by: project maintainer (GitHub account renamed)
+
+## Summary
+The GitHub account was renamed from `NexGen-3D-Printing` to `NexGen-3D`. Updated all in-repo references accordingly: repository URLs, GHCR image namespace, CI workflow references, and documentation. GitHub automatically redirects old repo URLs; the GHCR namespace follows the account name for new pushes.
+
+## What was changed
+- **Git remote**: `git@github.com:NexGen-3D-Printing/Bazzite-SDX.git` -> `git@github.com:NexGen-3D/Bazzite-SDX.git`
+- **GitHub URLs**: all `github.com/NexGen-3D-Printing/...` references -> `github.com/NexGen-3D/...` (README, RELEASE.md, RELEASE-INFO.md, SECURITY.md, PUSH_INSTRUCTIONS.md, FIX_SUMMARY.md, artifacthub-repo.yml, yafti portal links, CI workflows)
+- **GHCR namespace**: `ghcr.io/nexgen-3d-printing/bazzite-sdx` -> `ghcr.io/nexgen-3d/bazzite-sdx` (`image-template.env` `REPO_ORGANIZATION`, yafti rebase descriptions, build/release workflows)
+- **SDX-Control-Centre source**: Containerfile and RPM spec now clone from `github.com/NexGen-3D/SDX-Control-Centre` (that repo was renamed too)
+- **Intentionally NOT changed**: Ko-fi display strings in the yafti portal (the maintainer's Ko-fi username is still `NexGen-3D-Printing`)
+
+## Impact on existing installs
+- New images publish under `ghcr.io/nexgen-3d/bazzite-sdx`. Existing deployments pulling from `ghcr.io/nexgen-3d-printing/bazzite-sdx:*` will not receive updates and should rebase to the new namespace, e.g. `sudo bootc switch ghcr.io/nexgen-3d/bazzite-sdx:stable` (or their channel tag).

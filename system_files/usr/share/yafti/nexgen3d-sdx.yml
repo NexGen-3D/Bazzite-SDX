@@ -7,12 +7,12 @@ screens:
     title: Open Bazzite-SDX on GitHub
     description: Project page for Bazzite-SDX (Bazzite-DX + Linux Surface kernel), including source, issues, and documentation.
     default: false
-    script: xdg-open https://github.com/NexGen-3D-Printing/Bazzite-SDX
+    script: xdg-open https://github.com/NexGen-3D/Bazzite-SDX
   - id: Bazzite-SDX-release
     title: Open stable release notes
     description: View the auto-updated stable release for base OS/Surface kernel info and Bazzite-SDX app install instructions.
     default: false
-    script: xdg-open https://github.com/NexGen-3D-Printing/Bazzite-SDX/releases/tag/stable
+    script: xdg-open https://github.com/NexGen-3D/Bazzite-SDX/releases/tag/stable
   - id: install-all-bazzite-sdx-flatpaks
     title: Install core Bazzite-SDX apps (all)
     description: Installs the core set of recommended Bazzite-SDX apps (Brave, OpenCode, Mission Center, SolidCraft, and ArtCraft).
@@ -241,7 +241,7 @@ screens:
     script: ujust check-sdx-system-updates; status=$?; echo; echo "Press Enter to close..."; read -r _; exit $status
   - id: rebase-sdx-stable
     title: Switch to Stable channel (stable)
-    description: 'Switches (rebases) your Bazzite-SDX deployment to the stable channel: ghcr.io/nexgen-3d-printing/bazzite-sdx:stable. ''stable'' tracks Bazzite-DX stable and is built when upstream changes are detected. Shows current bootc status, asks for confirmation before running ''sudo bootc switch'', and requires a reboot to apply. If the new deployment has issues after reboot, you can usually revert with ''sudo bootc rollback''.'
+    description: 'Switches (rebases) your Bazzite-SDX deployment to the stable channel: ghcr.io/nexgen-3d/bazzite-sdx:stable. ''stable'' tracks Bazzite-DX stable and is built when upstream changes are detected. Shows current bootc status, asks for confirmation before running ''sudo bootc switch'', and requires a reboot to apply. If the new deployment has issues after reboot, you can usually revert with ''sudo bootc rollback''.'
     default: false
     status_script: rpm-ostree status --json 2>/dev/null | python3 -c "import json,sys; d={}; \ntry:\n d=json.load(sys.stdin)\nexcept Exception:\n pass\nref=((d.get('deployments') or [{}])[0].get('container-image-reference') or ''); tag=ref.rsplit(':',1)[-1].split('@',1)[0] if ':' in ref else ''; print('active' if tag=='stable' else 'inactive')"
     options:
@@ -250,7 +250,7 @@ screens:
       script: ujust rebase-sdx-stable; status=$?; echo; echo "Press Enter to close..."; read -r _; exit $status
   - id: rebase-sdx-testing
     title: Switch to Testing channel (testing)
-    description: 'Switches (rebases) your Bazzite-SDX deployment to the testing channel: ghcr.io/nexgen-3d-printing/bazzite-sdx:testing. ''testing'' tracks Bazzite-DX testing and is built when upstream changes are detected; it may be less stable. Shows current bootc status, asks for confirmation before running ''sudo bootc switch'', and requires a reboot to apply. To go back, switch to ''stable'' or a specific version/tag, or use ''sudo bootc rollback'' after reboot if applicable.'
+    description: 'Switches (rebases) your Bazzite-SDX deployment to the testing channel: ghcr.io/nexgen-3d/bazzite-sdx:testing. ''testing'' tracks Bazzite-DX testing and is built when upstream changes are detected; it may be less stable. Shows current bootc status, asks for confirmation before running ''sudo bootc switch'', and requires a reboot to apply. To go back, switch to ''stable'' or a specific version/tag, or use ''sudo bootc rollback'' after reboot if applicable.'
     default: false
     status_script: rpm-ostree status --json 2>/dev/null | python3 -c "import json,sys; d={}; \ntry:\n d=json.load(sys.stdin)\nexcept Exception:\n pass\nref=((d.get('deployments') or [{}])[0].get('container-image-reference') or ''); tag=ref.rsplit(':',1)[-1].split('@',1)[0] if ':' in ref else ''; print('active' if tag=='testing' else 'inactive')"
     options:
@@ -259,7 +259,7 @@ screens:
       script: ujust rebase-sdx-testing; status=$?; echo; echo "Press Enter to close..."; read -r _; exit $status
   - id: rebase-sdx-unstable
     title: Switch to Unstable channel (unstable)
-    description: 'Switches (rebases) your Bazzite-SDX deployment to the unstable channel: ghcr.io/nexgen-3d-printing/bazzite-sdx:unstable. ''unstable'' tracks Bazzite-DX unstable and is built manually for testing/experimentation; it may include additional testing packages and can be less stable. Shows current bootc status, asks for confirmation before running ''sudo bootc switch'', and requires a reboot to apply. To go back, switch to ''stable'', ''testing'', or a specific version/tag, or use ''sudo bootc rollback'' after reboot if applicable.'
+    description: 'Switches (rebases) your Bazzite-SDX deployment to the unstable channel: ghcr.io/nexgen-3d/bazzite-sdx:unstable. ''unstable'' tracks Bazzite-DX unstable and is built manually for testing/experimentation; it may include additional testing packages and can be less stable. Shows current bootc status, asks for confirmation before running ''sudo bootc switch'', and requires a reboot to apply. To go back, switch to ''stable'', ''testing'', or a specific version/tag, or use ''sudo bootc rollback'' after reboot if applicable.'
     default: false
     status_script: rpm-ostree status --json 2>/dev/null | python3 -c "import json,sys; d={}; \ntry:\n d=json.load(sys.stdin)\nexcept Exception:\n pass\nref=((d.get('deployments') or [{}])[0].get('container-image-reference') or ''); tag=ref.rsplit(':',1)[-1].split('@',1)[0] if ':' in ref else ''; print('active' if tag=='unstable' else 'inactive')"
     options:
@@ -268,7 +268,7 @@ screens:
       script: ujust rebase-sdx-unstable; status=$?; echo; echo "Press Enter to close..."; read -r _; exit $status
   - id: rebase-sdx-version
     title: Switch to specific version/tag (SemVer/rollback)
-    description: Switches (rebases) to a specific published Bazzite-SDX image tag. Useful for pinning a known-good release or rolling back/forward to a specific version (for example SemVer tags like v0.1.0), or other tags like stable-YYYYMMDD/testing-YYYYMMDD/unstable-YYYYMMDD when available. Prompts for the tag, validates it, shows current bootc status, and asks for confirmation before running 'sudo bootc switch ghcr.io/nexgen-3d-printing/bazzite-sdx:<tag>'. Reboot required to apply. 'sudo bootc rollback' reverts to the previous deployment (not the same as choosing an arbitrary tag).
+    description: Switches (rebases) to a specific published Bazzite-SDX image tag. Useful for pinning a known-good release or rolling back/forward to a specific version (for example SemVer tags like v0.1.0), or other tags like stable-YYYYMMDD/testing-YYYYMMDD/unstable-YYYYMMDD when available. Prompts for the tag, validates it, shows current bootc status, and asks for confirmation before running 'sudo bootc switch ghcr.io/nexgen-3d/bazzite-sdx:<tag>'. Reboot required to apply. 'sudo bootc rollback' reverts to the previous deployment (not the same as choosing an arbitrary tag).
     default: false
     script: ujust rebase-sdx-version; status=$?; echo; echo "Press Enter to close..."; read -r _; exit $status
   - id: run-sdx-benchmark
@@ -308,12 +308,12 @@ screens:
     title: Bazzite-SDX project page
     description: Bazzite-SDX repository, documentation, and releases on GitHub.
     default: false
-    script: xdg-open https://github.com/NexGen-3D-Printing/Bazzite-SDX
+    script: xdg-open https://github.com/NexGen-3D/Bazzite-SDX
   - id: link-bazzite-sdx-issues
     title: Bazzite-SDX issues
     description: Report bugs or request features for Bazzite-SDX.
     default: false
-    script: xdg-open https://github.com/NexGen-3D-Printing/Bazzite-SDX/issues
+    script: xdg-open https://github.com/NexGen-3D/Bazzite-SDX/issues
   - id: link-linux-surface
     title: Linux Surface GitHub
     description: Linux Surface project for kernel, drivers, and device support.

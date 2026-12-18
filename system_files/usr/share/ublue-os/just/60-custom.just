@@ -669,12 +669,12 @@ show-sdx-system-info:
 # Image channel / version switching (bootc)
 # ==========================================
 
-# Switch Bazzite-SDX to the stable channel (ghcr.io/nexgen-3d-printing/bazzite-sdx:stable)
+# Switch Bazzite-SDX to the stable channel (ghcr.io/nexgen-3d/bazzite-sdx:stable)
 [group("Bazzite-SDX-System")]
 rebase-sdx-stable:
     #!/usr/bin/bash
     set -euo pipefail
-    image="ghcr.io/nexgen-3d-printing/bazzite-sdx:stable"
+    image="ghcr.io/nexgen-3d/bazzite-sdx:stable"
     echo "This will switch (rebase) your system to: ${image}"
     echo "Channel: stable = tracks Bazzite-DX stable (built on upstream changes)."
     echo ""
@@ -697,12 +697,12 @@ rebase-sdx-stable:
     esac
     echo "Done."
 
-# Switch Bazzite-SDX to the testing channel (ghcr.io/nexgen-3d-printing/bazzite-sdx:testing)
+# Switch Bazzite-SDX to the testing channel (ghcr.io/nexgen-3d/bazzite-sdx:testing)
 [group("Bazzite-SDX-System")]
 rebase-sdx-testing:
     #!/usr/bin/bash
     set -euo pipefail
-    image="ghcr.io/nexgen-3d-printing/bazzite-sdx:testing"
+    image="ghcr.io/nexgen-3d/bazzite-sdx:testing"
     echo "This will switch (rebase) your system to: ${image}"
     echo "Channel: testing = tracks Bazzite-DX testing (built on upstream changes)."
     echo "Testing builds may be less stable than stable."
@@ -726,12 +726,12 @@ rebase-sdx-testing:
     esac
     echo "Done."
 
-# Switch Bazzite-SDX to the unstable channel (ghcr.io/nexgen-3d-printing/bazzite-sdx:unstable)
+# Switch Bazzite-SDX to the unstable channel (ghcr.io/nexgen-3d/bazzite-sdx:unstable)
 [group("Bazzite-SDX-System")]
 rebase-sdx-unstable:
     #!/usr/bin/bash
     set -euo pipefail
-    image="ghcr.io/nexgen-3d-printing/bazzite-sdx:unstable"
+    image="ghcr.io/nexgen-3d/bazzite-sdx:unstable"
     echo "This will switch (rebase) your system to: ${image}"
     echo "Channel: unstable = tracks Bazzite-DX unstable (manual builds, may be unstable)."
     echo "Unstable builds may include experimental changes and testing packages."
@@ -760,7 +760,7 @@ rebase-sdx-unstable:
 rebase-sdx-version:
     #!/usr/bin/bash
     set -euo pipefail
-    base="ghcr.io/nexgen-3d-printing/bazzite-sdx"
+    base="ghcr.io/nexgen-3d/bazzite-sdx"
     echo "Switch (rebase) Bazzite-SDX to a specific tag/version."
     echo "Examples: v0.1.0 (SemVer/pinned), stable, testing, unstable, stable-20261109, testing-20261109, unstable-20261109"
     echo "This can be used to pin a known-good release or roll forward/back to a specific published tag."
@@ -807,7 +807,7 @@ install-sdx-dexnor-keyboard-fix:
     echo "- Keyboard latency fix (BlueZ connection latency)"
     echo "- Touchpad physical-click fix"
     echo ""
-    echo "Source: https://github.com/NexGen-3D-Printing/Dexnor-Keyboard-Linux"
+    echo "Source: https://github.com/NexGen-3D/Dexnor-Keyboard-Linux"
     echo "This will clone/update the fix to ~/.local/Dexnor-Keyboard-Fix and run its installer (sudo required)."
     echo "Pair the keyboard before running if this is a fresh setup."
     echo ""
@@ -829,7 +829,7 @@ install-sdx-dexnor-keyboard-fix:
                 exit 1
             else
                 echo "Cloning Dexnor-Keyboard-Linux to ${target}..."
-                git clone https://github.com/NexGen-3D-Printing/Dexnor-Keyboard-Linux.git "${target}"
+                git clone https://github.com/NexGen-3D/Dexnor-Keyboard-Linux.git "${target}"
             fi
             echo ""
             echo "Running installer..."

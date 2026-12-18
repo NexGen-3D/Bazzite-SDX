@@ -18,7 +18,7 @@ No manual action required. The scheduled workflow (weekly cron, **Monday 12:00 P
 
 Checklist after a weekly run:
 1. Verify Actions run for the scheduled build succeeded.
-2. Verify `ghcr.io/nexgen-3d-printing/bazzite-sdx:stable` (and `:stable-*`) was published/signed.
+2. Verify `ghcr.io/nexgen-3d/bazzite-sdx:stable` (and `:stable-*`) was published/signed.
 3. Verify the GitHub release `latest` is marked **Latest** and contains current base OS/Surface kernel/portal info.
 
 ## Testing builds (automatic, change-driven)
@@ -29,7 +29,7 @@ Use `testing` for validation:
 
 Use `testing` for validation:
 ```bash
-sudo bootc switch ghcr.io/nexgen-3d-printing/bazzite-sdx:testing
+sudo bootc switch ghcr.io/nexgen-3d/bazzite-sdx:testing
 sudo reboot
 ```
 
@@ -69,8 +69,8 @@ Use SemVer tags when you want an explicit, reproducible/pinned release (`v0.1.0`
 
 6. **Pin/verify** (optional):
    ```bash
-   cosign verify --key cosign.pub ghcr.io/nexgen-3d-printing/bazzite-sdx:vX.Y.Z
-   sudo bootc switch ghcr.io/nexgen-3d-printing/bazzite-sdx:vX.Y.Z
+   cosign verify --key cosign.pub ghcr.io/nexgen-3d/bazzite-sdx:vX.Y.Z
+   sudo bootc switch ghcr.io/nexgen-3d/bazzite-sdx:vX.Y.Z
    ```
 
 ## Notes

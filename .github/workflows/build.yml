@@ -29,7 +29,7 @@ on:
           - unstable
 
 env:
-  IMAGE_REGISTRY: "ghcr.io/nexgen-3d-printing"  # do not edit
+  IMAGE_REGISTRY: "ghcr.io/nexgen-3d"  # do not edit
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref || github.run_id }}-${{ inputs.brand_name}}-${{ inputs.stream_name }}
@@ -572,27 +572,27 @@ jobs:
             TAG="stable"
             DISPLAY_VERSION="${BAZZITE_VERSION}"
             TITLE="Bazzite-SDX ${DISPLAY_VERSION} (Stable)"
-            PRIMARY_IMAGE="ghcr.io/nexgen-3d-printing/bazzite-sdx:stable"
+            PRIMARY_IMAGE="ghcr.io/nexgen-3d/bazzite-sdx:stable"
             CHANNEL_NOTE="Stable channel build from \`ghcr.io/ublue-os/bazzite-dx:stable\`. Built automatically when upstream changes are detected in Bazzite-DX Stable, linux-surface packages, or SDX Control Centre. This channel was formerly published as \`latest\`; it is now \`stable\` (hard rename)."
           elif [[ "${RELEASE_KIND}" == "testing" ]]; then
             TAG="testing"
             DISPLAY_VERSION="${BAZZITE_VERSION#testing-}"
             TITLE="Bazzite-SDX ${DISPLAY_VERSION} (Testing)"
             PRERELEASE=true
-            PRIMARY_IMAGE="ghcr.io/nexgen-3d-printing/bazzite-sdx:testing"
+            PRIMARY_IMAGE="ghcr.io/nexgen-3d/bazzite-sdx:testing"
             CHANNEL_NOTE="Testing channel build from \`ghcr.io/ublue-os/bazzite-dx:testing\`. Built automatically when upstream changes are detected in Bazzite-DX Testing, linux-surface packages, or SDX Control Centre. Use for validation before relying on stable."
           elif [[ "${RELEASE_KIND}" == "unstable" ]]; then
             TAG="unstable"
             DISPLAY_VERSION="${BAZZITE_VERSION#unstable-}"
             TITLE="Bazzite-SDX ${DISPLAY_VERSION} (Unstable)"
             PRERELEASE=true
-            PRIMARY_IMAGE="ghcr.io/nexgen-3d-printing/bazzite-sdx:unstable"
+            PRIMARY_IMAGE="ghcr.io/nexgen-3d/bazzite-sdx:unstable"
             CHANNEL_NOTE="Manual unstable build from \`ghcr.io/ublue-os/bazzite-dx:unstable\`. Published only when explicitly triggered. Does not update \`stable\` or \`testing\`. Use for investigation; expect breakage."
           elif [[ "${RELEASE_KIND}" == "semver" ]]; then
             TAG="${SEMVER_TAG}"
             DISPLAY_VERSION="${SEMVER_TAG}"
             TITLE="Bazzite-SDX ${SEMVER_TAG}"
-            PRIMARY_IMAGE="ghcr.io/nexgen-3d-printing/bazzite-sdx:${SEMVER_TAG}"
+            PRIMARY_IMAGE="ghcr.io/nexgen-3d/bazzite-sdx:${SEMVER_TAG}"
             CHANNEL_NOTE="Explicit SemVer release (pinned). Source of truth: git tag + \`VERSION\`."
           else
             echo "No release update for ${RELEASE_KIND}"
@@ -626,9 +626,9 @@ jobs:
             echo "- **SDX Control Centre:** ${SDX_VERSION}"
             echo "- **Image digest:** \`${DIGEST}\`"
             echo "- **Primary image:** \`${PRIMARY_IMAGE}\`"
-            echo "- **Stable:** \`ghcr.io/nexgen-3d-printing/bazzite-sdx:stable\`"
-            echo "- **Testing:** \`ghcr.io/nexgen-3d-printing/bazzite-sdx:testing\`"
-            echo "- **Unstable:** \`ghcr.io/nexgen-3d-printing/bazzite-sdx:unstable\`"
+            echo "- **Stable:** \`ghcr.io/nexgen-3d/bazzite-sdx:stable\`"
+            echo "- **Testing:** \`ghcr.io/nexgen-3d/bazzite-sdx:testing\`"
+            echo "- **Unstable:** \`ghcr.io/nexgen-3d/bazzite-sdx:unstable\`"
             if [[ "${KERNEL_SURFACE_DEVEL}" != "not-installed" && "${KERNEL_SURFACE_DEVEL}" != "unknown" ]]; then
               echo ""
               echo "### Testing/Unstable testing packages"
@@ -651,30 +651,30 @@ jobs:
             fi
             echo ""
             echo "### Channels, switching & rollback (bootc)"
-            echo "- **Stable (tracks Bazzite-DX stable):** \`sudo bootc switch ghcr.io/nexgen-3d-printing/bazzite-sdx:stable\`"
-            echo "- **Testing (tracks Bazzite-DX testing):** \`sudo bootc switch ghcr.io/nexgen-3d-printing/bazzite-sdx:testing\`"
-            echo "- **Unstable (manual, tracks Bazzite-DX unstable):** \`sudo bootc switch ghcr.io/nexgen-3d-printing/bazzite-sdx:unstable\`"
-            echo "- **Pinned SemVer/specific tag:** \`sudo bootc switch ghcr.io/nexgen-3d-printing/bazzite-sdx:vX.Y.Z\`"
+            echo "- **Stable (tracks Bazzite-DX stable):** \`sudo bootc switch ghcr.io/nexgen-3d/bazzite-sdx:stable\`"
+            echo "- **Testing (tracks Bazzite-DX testing):** \`sudo bootc switch ghcr.io/nexgen-3d/bazzite-sdx:testing\`"
+            echo "- **Unstable (manual, tracks Bazzite-DX unstable):** \`sudo bootc switch ghcr.io/nexgen-3d/bazzite-sdx:unstable\`"
+            echo "- **Pinned SemVer/specific tag:** \`sudo bootc switch ghcr.io/nexgen-3d/bazzite-sdx:vX.Y.Z\`"
             echo "- Reboot to apply. If the new deployment has issues, revert with \`sudo bootc rollback\` after reboot."
             echo ""
             echo "### Install / rebase"
             echo '```bash'
             echo "sudo bootc status"
             if [[ "${RELEASE_KIND}" == "testing" ]]; then
-              echo "sudo bootc switch ghcr.io/nexgen-3d-printing/bazzite-sdx:testing"
+              echo "sudo bootc switch ghcr.io/nexgen-3d/bazzite-sdx:testing"
             elif [[ "${RELEASE_KIND}" == "unstable" ]]; then
-              echo "sudo bootc switch ghcr.io/nexgen-3d-printing/bazzite-sdx:unstable"
+              echo "sudo bootc switch ghcr.io/nexgen-3d/bazzite-sdx:unstable"
             elif [[ "${RELEASE_KIND}" == "semver" ]]; then
-              echo "sudo bootc switch ghcr.io/nexgen-3d-printing/bazzite-sdx:${SEMVER_TAG}"
+              echo "sudo bootc switch ghcr.io/nexgen-3d/bazzite-sdx:${SEMVER_TAG}"
             else
-              echo "sudo bootc switch ghcr.io/nexgen-3d-printing/bazzite-sdx:stable"
+              echo "sudo bootc switch ghcr.io/nexgen-3d/bazzite-sdx:stable"
             fi
             echo "sudo reboot"
             echo '```'
             echo ""
             echo "### Security verification"
             echo '```bash'
-            echo "curl -fsSL https://raw.githubusercontent.com/NexGen-3D-Printing/Bazzite-SDX/main/cosign.pub -o cosign.pub"
+            echo "curl -fsSL https://raw.githubusercontent.com/NexGen-3D/Bazzite-SDX/main/cosign.pub -o cosign.pub"
             echo "cosign verify --key cosign.pub ${PRIMARY_IMAGE}"
             echo '```'
           } > /tmp/release-notes.md

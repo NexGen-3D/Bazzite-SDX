@@ -32,7 +32,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 
 REPO_BASE = "https://pkg.surfacelinux.com/fedora/f45"
-SDX_REPO = "https://github.com/NexGen-3D-Printing/SDX-Control-Centre.git"
+SDX_REPO = "https://github.com/NexGen-3D/SDX-Control-Centre.git"
 NS = {"c": "http://linux.duke.edu/metadata/common"}
 REPO_NS = {"r": "http://linux.duke.edu/metadata/repo"}
 

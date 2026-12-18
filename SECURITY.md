@@ -8,15 +8,15 @@ The **private key** is stored securely as a GitHub Actions secret (`COSIGN_PRIVA
 
 ## Channels and Verification
 
-- **Stable:** `ghcr.io/nexgen-3d-printing/bazzite-sdx:stable`
-- **Testing:** `ghcr.io/nexgen-3d-printing/bazzite-sdx:testing`
-- **Pinned SemVer:** `ghcr.io/nexgen-3d-printing/bazzite-sdx:vX.Y.Z`
+- **Stable:** `ghcr.io/nexgen-3d/bazzite-sdx:stable`
+- **Testing:** `ghcr.io/nexgen-3d/bazzite-sdx:testing`
+- **Pinned SemVer:** `ghcr.io/nexgen-3d/bazzite-sdx:vX.Y.Z`
 
 To verify an image:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/NexGen-3D-Printing/Bazzite-SDX/main/cosign.pub -o cosign.pub
-cosign verify --key cosign.pub ghcr.io/nexgen-3d-printing/bazzite-sdx:stable
+curl -fsSL https://raw.githubusercontent.com/NexGen-3D/Bazzite-SDX/main/cosign.pub -o cosign.pub
+cosign verify --key cosign.pub ghcr.io/nexgen-3d/bazzite-sdx:stable
 # or :testing / :vX.Y.Z
 ```
 
@@ -43,7 +43,7 @@ Then:
 ## Reporting a Vulnerability
 
 If you discover a security vulnerability, please report it responsibly:
-- GitHub Issues: https://github.com/NexGen-3D-Printing/Bazzite-SDX/issues
+- GitHub Issues: https://github.com/NexGen-3D/Bazzite-SDX/issues
 
 ---
 
