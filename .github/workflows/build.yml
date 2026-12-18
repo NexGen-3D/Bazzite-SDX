@@ -379,10 +379,32 @@ jobs:
           podman run --rm --entrypoint /bin/sh "${IMG}" -c 'cat /usr/lib/kernel/install.conf.d/*.conf 2>/dev/null || echo "(no drop-ins)"' || true
           if ! podman run --rm --entrypoint /bin/sh "${IMG}" -c 'grep -q "^layout=ostree" /usr/lib/kernel/install.conf 2>/dev/null || grep -rq "^layout=ostree" /usr/lib/kernel/install.conf.d/ 2>/dev/null'; then
             echo "::error::Built image is missing 'layout=ostree' in the kernel-install config (install.conf or install.conf.d drop-in)."
-            echo "::error::Without it kernel-install does not enable rpm-ostree initramfs generation, and deployments panic with 'unable to mount root fs on unknown-block'. Refusing to publish."
+            echo "::error::Without it kernel-install does not delegate to rpm-ostree, and deployments panic with 'unable to mount root fs on unknown-block'. Refusing to publish."
             exit 1
           fi
-          echo "OK: layout=ostree present - initramfs will be generated at deploy time."
+          echo "OK: layout=ostree present - rpm-ostree will copy pre-built initramfs at deploy time."
+
+      - name: Verify build-time initramfs exists in image
+        env:
+          IMAGE_NAME: ${{ steps.load-env.outputs.IMAGE_NAME }}
+          DEFAULT_TAG: ${{ steps.load-env.outputs.DEFAULT_TAG }}
+        run: |
+          set -euo pipefail
+          IMG="${IMAGE_NAME}:${DEFAULT_TAG}"
+          echo "--- Checking for build-time initramfs in /usr/lib/modules/<kver>/ ---"
+          if ! podman run --rm --entrypoint /bin/sh "${IMG}" -c '
+            kver="$(rpm -q kernel-surface --qf "%{VERSION}-%{RELEASE}.%{ARCH}" 2>/dev/null)" || { echo "::error::kernel-surface RPM not found"; exit 1; }
+            f="/usr/lib/modules/${kver}/initramfs.img"
+            if [ ! -s "$f" ]; then
+              echo "::error::Build-time initramfs missing: $f not found or empty."
+              echo "::error::Without it rpm-ostree has nothing to copy to /boot/ostree/ at deploy time and the system panics with unable-to-mount-root-fs. Refusing to publish."
+              exit 1
+            fi
+            ls -lh "$f"
+          '; then
+            exit 1
+          fi
+          echo "OK: build-time initramfs present - deployments will have a valid initrd."
 
       - name: Rechunk with rpm-ostree
         id: rechunk

@@ -97,13 +97,33 @@ RUN dnf5 remove -y --setopt=protected_packages= \
     test "$(ls -1 /usr/lib/modules/ | wc -l)" -eq 1 && \
     rpm -q kernel-surface
 
-## Ensure bootc/rpm-ostree generates the initramfs at deploy time.
-## kernel-install only enables rpm-ostree's initramfs handling (05-rpmostree.install)
-## when KERNEL_INSTALL_LAYOUT=ostree, which it reads from
-## /usr/lib/kernel/install.conf plus install.conf.d/ drop-ins. Recent bazzite-dx
-## base images ship the stock systemd template without layout=ostree (systemd-udev
-## overwrites that file on upgrade - see RHEL-128312), so deployments get no
-## initramfs and panic with "unable to mount root fs on unknown-block".
+## Generate initramfs for the surface kernel at build time.
+## rpm-ostree/bootc copies /usr/lib/modules/<kver>/initramfs.img to /boot/ostree/
+## at deploy time; without it the BLS entry has no initrd and the system panics
+## with "unable to mount root fs on unknown-block". The bazzite-dx base image
+## generates an initramfs for its stock kernel (99-build-initramfs.sh), but we
+## replace that kernel with kernel-surface, so we must regenerate it here.
+## Mirrors the base image's 99-build-initramfs.sh approach.
+RUN set -eux; \
+    kver="$(rpm -q kernel-surface --qf '%{VERSION}-%{RELEASE}.%{ARCH}')"; \
+    test -d "/usr/lib/modules/${kver}"; \
+    export DRACUT_NO_XATTR=1; \
+    /usr/bin/dracut \
+      --no-hostonly \
+      --kver "${kver}" \
+      --reproducible \
+      --zstd \
+      -v \
+      --add ostree \
+      -f "/usr/lib/modules/${kver}/initramfs.img"; \
+    chmod 0600 "/usr/lib/modules/${kver}/initramfs.img"; \
+    ls -lh "/usr/lib/modules/${kver}/initramfs.img"
+
+## Ensure kernel-install delegates to rpm-ostree (layout=ostree) so that
+## rpm-ostree copies the pre-built initramfs.img to /boot/ostree/ at deploy
+## time instead of attempting its own (broken) generation. Recent bazzite-dx
+## base images ship the stock systemd template without layout=ostree
+## (systemd-udev overwrites that file on upgrade - see RHEL-128312).
 ## Write both the main config and a drop-in: the drop-in survives any future
 ## systemd-udev overwrite of install.conf (kernel-install(8) merges conf.d).
 ## Placed after all package operations so nothing can overwrite it later.
