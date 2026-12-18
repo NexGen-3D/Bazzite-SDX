@@ -97,6 +97,26 @@ RUN dnf5 remove -y --setopt=protected_packages= \
     test "$(ls -1 /usr/lib/modules/ | wc -l)" -eq 1 && \
     rpm -q kernel-surface
 
+## Ensure bootc/rpm-ostree generates the initramfs at deploy time.
+## kernel-install only enables rpm-ostree's initramfs handling (05-rpmostree.install)
+## when KERNEL_INSTALL_LAYOUT=ostree, which it reads from
+## /usr/lib/kernel/install.conf plus install.conf.d/ drop-ins. Recent bazzite-dx
+## base images ship the stock systemd template without layout=ostree (systemd-udev
+## overwrites that file on upgrade - see RHEL-128312), so deployments get no
+## initramfs and panic with "unable to mount root fs on unknown-block".
+## Write both the main config and a drop-in: the drop-in survives any future
+## systemd-udev overwrite of install.conf (kernel-install(8) merges conf.d).
+## Placed after all package operations so nothing can overwrite it later.
+RUN set -eux; \
+    mkdir -p /usr/lib/kernel/install.conf.d; \
+    printf '# kernel-install will not try to run dracut and allow rpm-ostree to\n# take over. Rpm-ostree will use this to know that it is responsible\n# to run dracut and ensure that there is only one kernel in the image\nlayout=ostree\n' \
+        > /usr/lib/kernel/install.conf.d/00-kernel-layout.conf; \
+    if ! grep -q '^layout=ostree' /usr/lib/kernel/install.conf 2>/dev/null; then \
+        printf 'layout=ostree\n' >> /usr/lib/kernel/install.conf; \
+    fi; \
+    echo "--- final kernel-install config ---"; \
+    cat /usr/lib/kernel/install.conf /usr/lib/kernel/install.conf.d/00-kernel-layout.conf
+
 ## Ensure PLATFORM_ID is present for bootc-image-builder/osbuild
 RUN if ! grep -q '^PLATFORM_ID=' /usr/lib/os-release 2>/dev/null; then \
       . /usr/lib/os-release; \
