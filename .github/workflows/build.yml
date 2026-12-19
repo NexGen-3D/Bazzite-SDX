@@ -5,13 +5,14 @@ on:
     branches:
       - main
   schedule:
-    # Upstream drift check every 6 hours. Builds stable/testing only when
+    # Upstream drift check every 6 hours. Builds stable/testing/unstable only when
     # Bazzite-DX, linux-surface packages, or SDX Control Centre changed.
     - cron: '0 */6 * * *'
   push:
     branches:
       - main
       - testing
+      - unstable
     tags:
       - 'v*'
   workflow_dispatch:
@@ -127,6 +128,8 @@ jobs:
             add_channel "stable"
           elif [[ "${EVENT_NAME}" == "push" && "${REF}" == "refs/heads/testing" ]]; then
             add_channel "testing"
+          elif [[ "${EVENT_NAME}" == "push" && "${REF}" == "refs/heads/unstable" ]]; then
+            add_channel "unstable"
           elif [[ "${EVENT_NAME}" == "workflow_dispatch" ]]; then
             case "${INPUT_CHANNEL}" in
               stable) add_channel "stable" ;;
@@ -440,7 +443,7 @@ jobs:
               BUILD_TAGS+=("sha-${SHORT_SHA}")
               ;;
             unstable)
-              # Manual unstable build (only when explicitly triggered)
+              # Unstable channel build (push to unstable branch or manual dispatch)
               BUILD_TAGS+=("unstable")
               BUILD_TAGS+=("unstable-${DATE_UTC}")
               BUILD_TAGS+=("sha-${SHORT_SHA}")
@@ -627,7 +630,7 @@ jobs:
             TITLE="Bazzite-SDX ${DISPLAY_VERSION} (Unstable)"
             PRERELEASE=true
             PRIMARY_IMAGE="ghcr.io/nexgen-3d/bazzite-sdx:unstable"
-            CHANNEL_NOTE="Manual unstable build from \`ghcr.io/ublue-os/bazzite-dx:unstable\`. Published only when explicitly triggered. Does not update \`stable\` or \`testing\`. Use for investigation; expect breakage."
+            CHANNEL_NOTE="Unstable channel build from \`ghcr.io/ublue-os/bazzite-dx:unstable\`. Built automatically when the unstable branch is updated, or manually via workflow dispatch. Does not update \`stable\` or \`testing\`. Use for investigation; expect breakage."
           elif [[ "${RELEASE_KIND}" == "semver" ]]; then
             TAG="${SEMVER_TAG}"
             DISPLAY_VERSION="${SEMVER_TAG}"
